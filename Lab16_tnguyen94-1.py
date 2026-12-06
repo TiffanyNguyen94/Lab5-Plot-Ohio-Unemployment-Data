@@ -32,4 +32,19 @@ with open(filename) as f:
             rates.append(rate)
 
 
+plt.style.use('seaborn-v0_8')
+fig, ax = plt.subplots()
+ax.plot(dates, rates, color='blue')
+
+ax.set_title("Ohio Unemployment (by Month): 1976 - 2022",
+             fontsize=18)
+ax.set_xlabel("Date", fontsize=12)
+ax.set_ylabel("Unemp Rate", fontsize=12)
+ax.tick_params(labelsize=12)
+
+fig.savefig('ohio_unemployment.png', dpi=300,
+            bbox_inches='tight')
+plt.show()
+
+
     
