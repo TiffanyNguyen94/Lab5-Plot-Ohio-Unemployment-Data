@@ -18,4 +18,18 @@ with open(filename) as f:
     for index, column_header in enumerate(header_row):
         print(index, column_header)
 
+    dates = []
+    rates = []
+
+    for row in reader:
+        try:
+            current_date = datetime.strptime(row[0], '%Y-%m-%d')
+            rate = float(row[1])
+        except (ValueError, IndexError):
+            continue
+        else:
+            dates.append(current_date)
+            rates.append(rate)
+
+
     
